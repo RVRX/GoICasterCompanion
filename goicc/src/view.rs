@@ -14,7 +14,7 @@ const NAV: TextStyle = TextStyle::new(13.0, 560.0).lh(18.0);
 /// The releases page the update prompt opens.
 pub const RELEASES_URL: &str = "https://github.com/RVRX/GoICasterCompanion/releases/latest";
 
-pub fn view(s: &State, _cx: &mut Cx<State>) -> El {
+pub fn view(s: &State, cx: &mut Cx<State>) -> El {
     let k = &s.kit;
     let mut layer = Vec::new();
     let body = match s.page {
@@ -49,12 +49,16 @@ pub fn view(s: &State, _cx: &mut Cx<State>) -> El {
         let toast = toast.build(k);
         layer.push(ToastRegion::new().toast(toast).build(k).key("toasts"));
     }
-    rune_kit::root(row().key("window").w_full().h_full().child(sidebar(s)).child(content), layer)
+    rune_kit::root(row().key("window").w_full().h_full().child(sidebar(s, cx.titlebar_inset() > 0.0)).child(content), layer)
 }
 
-fn sidebar(s: &State) -> El {
+/// Room above the first item for the macOS traffic lights, which draw over the content.
+const TRAFFIC_LIGHTS_BAND: f32 = 44.0;
+
+fn sidebar(s: &State, under_traffic_lights: bool) -> El {
     let (bg, fg, selected) = s.theme.nav();
-    let mut nav = col().key("sidebar").w(SIDEBAR_W).h_full().fill(bg).pt(16.0).px(8.0).gap(4.0);
+    let top = if under_traffic_lights { TRAFFIC_LIGHTS_BAND } else { 16.0 };
+    let mut nav = col().key("sidebar").w(SIDEBAR_W).h_full().fill(bg).pt(top).px(8.0).gap(4.0);
     for page in Page::ALL {
         let on = page == s.page;
         nav = nav.child(
