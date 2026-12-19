@@ -1,0 +1,26 @@
+[package]
+name = "goicc"
+version = "1.1.0"
+edition = "2024"
+description = "Guns of Icarus Caster Companion: writes team, map, timer and tournament files for OBS."
+license = "GPL-3.0-only"
+publish = false
+
+[[bin]]
+name = "GoICasterCompanion"
+path = "src/main.rs"
+
+[dependencies]
+# Rune is pre-release: pin one `dev` revision for both crates.
+rune = { git = "https://github.com/anomalyco/rune", rev = "27135a90762a161980142b0bb02d1b6dabb38fc1" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "27135a90762a161980142b0bb02d1b6dabb38fc1", default-features = false }
+# Converts non-PNG team logos to PNG, as the Java app did with ImageIO.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp"] }
+# Reads CURRENTVERSION from GitHub for the update check.
+ureq = "3"
+
+[dev-dependencies]
+tempfile = "3"
+
+# Standalone crate: keep it out of any parent workspace.
+[workspace]

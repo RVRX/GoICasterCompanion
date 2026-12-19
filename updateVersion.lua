@@ -30,6 +30,9 @@ function findAndEditLine(filePath, modifierType)
 		elseif (modifierType == 3) then
 			lineCheck = string.find(line, 'dmgName = "')
 			lineReplacement = '    dmgName = "GoICC v' .. newVersion .. '"'
+		elseif (modifierType == 4) then --Rune app's Cargo.toml (first top-level version line is [package])
+			lineCheck = string.find(line, '^version = "')
+			lineReplacement = 'version = "' .. newVersion .. '"'
 		end
 
 		--modifier
@@ -78,6 +81,10 @@ findAndEditLine("GoICC Installation Media Creation Script.iss", 1)
 io.stdout:write('	Updating "build.gradle"\n')
 findAndEditLine("build.gradle", 2) -- project.version
 findAndEditLine("build.gradle", 3) -- dmgName
+
+-- ** UPDATE RUNE APP "goicc/Cargo.toml" **
+io.stdout:write('	Updating "goicc/Cargo.toml"\n')
+findAndEditLine("goicc/Cargo.toml", 4)
 
 -- ** UPDATE "CURRENTVERSION" **
 io.stdout:write('	Updating "CURRENTVERSION" file\n')
